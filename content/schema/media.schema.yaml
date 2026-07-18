@@ -1,0 +1,21 @@
+heroImage: string
+
+gallery: []
+
+videos:
+  - title:
+      es: string
+      en: string
+    provider: youtube
+    id: string
+
+podcasts:
+  - title:
+      es: string
+      en: string
+    url: string
+
+references:
+  - title: string
+    organization: string
+    url: string

@@ -1,0 +1,16 @@
+questions:
+  - id: string
+    type: multiple-choice
+    difficulty: beginner
+    question:
+      es: string
+      en: string
+    options:
+      - id: a
+        text:
+          es: string
+          en: string
+    correctAnswer: a
+    explanation:
+      es: string
+      en: string

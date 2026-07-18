@@ -1,0 +1,30 @@
+id: string
+slug: string
+
+title:
+  es: string
+  en: string
+
+description:
+  es: string
+  en: string
+
+icon: string
+
+coverImage: string
+
+defaultLanguage: es
+
+supportedLanguages:
+  - es
+  - en
+
+lessons:
+  - introduction
+  - history
+  - timeline
+  - legendary-teams
+  - legendary-players
+  - memorable-matches
+  - records
+  - final-quiz

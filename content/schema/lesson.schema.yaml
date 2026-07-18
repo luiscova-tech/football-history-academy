@@ -1,0 +1,28 @@
+id: string
+
+title:
+  es: string
+  en: string
+
+description:
+  es: string
+  en: string
+
+difficulty:
+  - beginner
+  - intermediate
+  - advanced
+
+estimatedMinutes: number
+
+xpReward: number
+
+prerequisites: []
+
+sources: []
+
+contentFile: lesson.mdx
+
+quizFile: quiz.yaml
+
+mediaFile: media.yaml

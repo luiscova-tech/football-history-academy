@@ -1,0 +1,25 @@
+id: world-cup
+
+slug: world-cup
+
+title:
+  es: Copa Mundial de la FIFA
+  en: FIFA World Cup
+
+description:
+  es: Aprende la historia completa de la Copa Mundial de la FIFA.
+  en: Learn the complete history of the FIFA World Cup.
+
+icon: world-cup
+
+coverImage: world-cup-cover.jpg
+
+defaultLanguage: es
+
+supportedLanguages:
+  - es
+  - en
+
+lessons:
+  - introduction
+  - history
