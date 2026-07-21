@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Button } from "@/design-system";
 
 interface LessonNavigationProps {
   competitionId: string;
@@ -15,23 +15,23 @@ export default function LessonNavigation({
     <nav className="mt-10 flex justify-between">
       <div>
         {previousLessonId && (
-          <Link
+          <Button
+            variant="secondary"
             href={`/competition/${competitionId}/lesson/${previousLessonId}`}
-            className="rounded-lg border px-4 py-2 hover:bg-gray-50"
           >
             ← Anterior
-          </Link>
+          </Button>
         )}
       </div>
 
       <div>
         {nextLessonId && (
-          <Link
+          <Button
+            variant="secondary"
             href={`/competition/${competitionId}/lesson/${nextLessonId}`}
-            className="rounded-lg border px-4 py-2 hover:bg-gray-50"
           >
             Siguiente →
-          </Link>
+          </Button>
         )}
       </div>
     </nav>

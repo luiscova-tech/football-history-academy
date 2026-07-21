@@ -1,5 +1,18 @@
 import Link from "next/link";
-import { getCompetitions, getLessons } from "@/infrastructure/content/discovery";
+
+import {
+  Button,
+  Container,
+  Heading,
+  LinkCard,
+  Section,
+  Text,
+} from "@/design-system";
+
+import {
+  getCompetitions,
+  getLessons,
+} from "@/infrastructure/content/discovery";
 
 interface Props {
   params: Promise<{
@@ -16,43 +29,41 @@ export default async function CompetitionPage({ params }: Props) {
   const lessons = await getLessons(competitionId);
 
   return (
-    <main className="mx-auto min-h-screen max-w-3xl px-5 py-8">
-      <Link
-        href="/"
-        className="inline-flex items-center text-sm font-medium text-blue-600 hover:underline"
-      >
+    <Container className="min-h-screen py-8">
+      <Button href="/" variant="ghost" size="sm">
         ← Inicio
-      </Link>
+      </Button>
 
-      <header className="mt-8 mb-10">
-        <h1 className="text-4xl font-bold tracking-tight">
-          {competition?.title ?? competitionId}
-        </h1>
+      <Section className="pt-8">
+        <header className="mb-10">
+          <Heading level={1}>
+            {competition?.title ?? competitionId}
+          </Heading>
 
-        {competition?.description && (
-          <p className="mt-4 text-lg leading-7 text-gray-600">
-            {competition.description}
-          </p>
-        )}
-      </header>
+          {competition?.description && (
+            <Text className="mt-4">
+              {competition.description}
+            </Text>
+          )}
+        </header>
 
-      <section className="space-y-4">
-        {lessons.map((lesson, index) => (
-          <Link
-            key={lesson.id}
-            href={`/competition/${competitionId}/lesson/${lesson.slug}`}
-            className="block rounded-xl border p-5 transition hover:bg-gray-50"
-          >
-            <div className="text-sm font-medium text-gray-500">
-              Lección {index + 1}
-            </div>
+        <section className="space-y-4">
+          {lessons.map((lesson, index) => (
+            <LinkCard
+              key={lesson.id}
+              href={`/competition/${competitionId}/lesson/${lesson.slug}`}
+            >
+              <Text variant="caption">
+                Lección {index + 1}
+              </Text>
 
-            <h2 className="mt-1 text-xl font-semibold">
-              {lesson.title}
-            </h2>
-          </Link>
-        ))}
-      </section>
-    </main>
+              <Heading level={2} className="mt-2">
+                {lesson.title}
+              </Heading>
+            </LinkCard>
+          ))}
+        </section>
+      </Section>
+    </Container>
   );
 }

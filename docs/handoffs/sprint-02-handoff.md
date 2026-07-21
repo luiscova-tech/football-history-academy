@@ -913,3 +913,319 @@ They were intentionally postponed to preserve architectural quality.
 
 ---
 
+# Development Workflow Preferences
+
+During Sprint 2 the development workflow was significantly refined.
+
+These preferences are now considered part of the project itself.
+
+Future development should continue following them unless an explicit decision is made to change them.
+
+---
+
+## 1. Architecture before implementation
+
+Every major feature should begin with an architectural decision.
+
+Implementation is secondary.
+
+Questions to answer first:
+
+- Where does this responsibility belong?
+- Can it become reusable?
+- Can it be isolated?
+- Will this scale to hundreds of lessons?
+- Will this support multiple competitions?
+
+---
+
+## 2. One logical step at a time
+
+Development should proceed incrementally.
+
+Each step should accomplish one clear objective.
+
+Avoid mixing:
+
+- UI
+- Architecture
+- Persistence
+- Styling
+- Business logic
+
+inside the same development step whenever possible.
+
+---
+
+## 3. Minimal recommendation mode
+
+During active development the assistant should only recommend the next logical step.
+
+Avoid discussing future ideas unless they directly affect the current implementation.
+
+The goal is maintaining development momentum.
+
+---
+
+## 4. Full file replacement
+
+Preferred workflow:
+
+Create new file
+
+or
+
+Replace entire file
+
+Avoid editing deeply nested blocks.
+
+This dramatically reduces copy/paste errors.
+
+Large files should eventually be split into smaller modules instead of receiving increasingly complex edits.
+
+---
+
+## 5. Terminal instructions
+
+Whenever terminal interaction is required:
+
+Provide a single terminal block.
+
+Avoid multiple terminal snippets.
+
+Example
+
+Open file
+
+Run project
+
+Test
+
+should appear in one logical sequence.
+
+---
+
+## 6. Testing
+
+Every implementation step must finish with testing instructions.
+
+Testing should always include:
+
+Run application
+
+Open localhost
+
+Expected behavior
+
+Success criteria
+
+Compilation alone is never sufficient.
+
+Behavior must also be verified.
+
+---
+
+## 7. Local development
+
+Current workflow assumes:
+
+VS Code
+
+GitHub
+
+Next.js
+
+npm
+
+Development server
+
+localhost:3000
+
+The assistant should explicitly indicate when the browser should be refreshed.
+
+---
+
+## 8. Repository assumptions
+
+The committed repository is considered the source of truth.
+
+Avoid requesting existing files unless required to diagnose an unexpected problem.
+
+---
+
+## 9. Modular architecture
+
+Large responsibilities should become separate modules before they become difficult to maintain.
+
+Prefer
+
+lesson-loader
+
+lesson-navigation
+
+competition-loader
+
+instead of one increasingly large file.
+
+---
+
+## 10. Documentation
+
+Documentation is considered part of the codebase.
+
+Architecture decisions should always be documented.
+
+Large sprints should always end with a detailed handoff.
+
+---
+
+# Lessons Learned
+
+Sprint 2 produced several important lessons.
+
+Content problems are inevitable.
+
+The engine should become resilient rather than assuming perfect content.
+
+Localization should be implemented early.
+
+Retrofitting multilingual support later becomes expensive.
+
+Small reusable components reduce maintenance.
+
+Architecture decisions made early simplify future development.
+
+Replacing complete files is significantly more reliable than editing deeply nested code.
+
+The Learning Engine should remain completely independent from football knowledge.
+
+Historical information belongs only inside the Content Library.
+
+---
+
+# Sprint 2 Verification Checklist
+
+A fresh clone of the repository should satisfy the following.
+
+Application builds.
+
+Home page loads.
+
+Competition list loads dynamically.
+
+Competition page loads dynamically.
+
+Lessons load dynamically.
+
+Lesson navigation works.
+
+MDX renders correctly.
+
+Localization helper functions correctly.
+
+Lesson layout renders correctly.
+
+Previous/Next navigation works.
+
+No football history exists inside the Learning Engine.
+
+All educational content resides in the Content Library.
+
+---
+
+# Proposed Sprint 3
+
+Primary Goal
+
+Build the reusable application design system.
+
+Major objectives
+
+Create reusable Button component.
+
+Create reusable Card component.
+
+Create reusable Container component.
+
+Create reusable Section component.
+
+Create reusable Typography components.
+
+Create application color palette.
+
+Improve mobile-first layout.
+
+Improve responsive spacing.
+
+Improve lesson visual design.
+
+Improve competition visual design.
+
+Create application shell.
+
+Create navigation header.
+
+Create footer.
+
+Introduce consistent iconography.
+
+Prepare progress UI.
+
+No gamification logic should be implemented yet.
+
+Sprint 3 should focus primarily on visual consistency and reusable UI components.
+
+---
+
+# Long-Term Vision
+
+The long-term objective remains unchanged.
+
+The goal is not to build a website about football history.
+
+The goal is to build the best platform for learning football history.
+
+The platform should eventually support:
+
+Multiple competitions.
+
+Multiple languages.
+
+Interactive lessons.
+
+Gamification.
+
+Videos.
+
+Podcasts.
+
+Audio narration.
+
+Adaptive learning.
+
+Achievements.
+
+Offline learning.
+
+Accessibility.
+
+Future AI-assisted educational experiences.
+
+Every architectural decision should continue supporting that vision.
+
+---
+
+# End of Sprint 2
+
+Sprint Status
+
+Complete
+
+Repository Status
+
+Stable
+
+Recommended Next Action
+
+Begin Sprint 3 using this handoff as the primary technical reference.
+

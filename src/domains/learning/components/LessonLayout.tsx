@@ -1,5 +1,13 @@
 import { ReactNode } from "react";
-import Link from "next/link";
+
+import {
+  Button,
+  Card,
+  Container,
+  Heading,
+  Section,
+  Text,
+} from "@/design-system";
 
 import LessonNavigation from "./LessonNavigation";
 
@@ -21,29 +29,28 @@ export default function LessonLayout({
   children,
 }: LessonLayoutProps) {
   return (
-    <main className="mx-auto min-h-screen max-w-3xl px-5 py-8">
-      <Link
+    <Container className="min-h-screen py-8">
+      <Button
         href={`/competition/${competitionId}`}
-        className="inline-flex items-center text-sm font-medium text-blue-600 hover:underline"
+        variant="ghost"
+        size="sm"
       >
         ← Volver a las lecciones
-      </Link>
+      </Button>
 
-      <header className="mt-8 mb-10">
-        <h1 className="text-4xl font-bold tracking-tight">
-          {title}
-        </h1>
+      <Section className="pt-8">
+        <header className="mb-10">
+          <Heading level={1}>{title}</Heading>
 
-        {description && (
-          <p className="mt-4 text-lg leading-7 text-gray-600">
-            {description}
-          </p>
-        )}
-      </header>
+          {description && <Text className="mt-4">{description}</Text>}
+        </header>
 
-      <article className="prose prose-lg max-w-none">
-        {children}
-      </article>
+        <Card>
+          <article className="prose prose-lg max-w-none">
+            {children}
+          </article>
+        </Card>
+      </Section>
 
       <div className="mt-12 border-t pt-8">
         <LessonNavigation
@@ -52,6 +59,6 @@ export default function LessonLayout({
           nextLessonId={nextLessonId}
         />
       </div>
-    </main>
+    </Container>
   );
 }
