@@ -1,8 +1,8 @@
 # Football History Academy — Project Status
 
-> This document is the primary source of truth for the project.
+> **Primary Source of Truth**
 >
-> Every new development chat should read this document before implementation.
+> Every new development chat must read this document before implementation.
 >
 > If this document conflicts with an older sprint handoff, this document takes precedence.
 
@@ -10,44 +10,90 @@
 
 # Project Overview
 
-Project: Football History Academy
+**Project:** Football History Academy
 
-Status: Active Development
+**Status:** Active Development
 
-Current Version: v0.3.0-alpha
+**Current Version:** v0.4.0-alpha
 
-Current Completed Sprint: Sprint 3
+**Current Completed Sprint:** Sprint 4
 
-Primary Language: Spanish
+**Current Sprint:** Sprint 5 (Planned)
 
-Architecture: Modular
+**Primary Language:** Spanish
 
-UI Strategy: Mobile First
+**Architecture:** Modular
 
-Framework: Next.js
+**UI Strategy:** Mobile First
 
-Language: TypeScript
+**Framework:** Next.js (App Router)
+
+**Language:** TypeScript
 
 ---
 
 # Project Vision
 
-Football History Academy is an educational platform designed to teach football history through interactive lessons instead of static reading.
+Football History Academy is an interactive platform for learning football history.
 
-The platform is designed to scale for many years while supporting:
+The objective is **not** to build a football history website.
 
-- New competitions
+The objective is to build the world's best platform for learning football history through interaction.
+
+Long-term support includes:
+
+- FIFA World Cup
+- Champions League
+- Copa Libertadores
+- Copa América
+- Euro
+- Domestic leagues
 - Multiple languages
+- Interactive lessons
+- Videos
+- Podcasts
 - Games
 - Trivia
 - Timelines
-- Podcasts
-- Videos
 - XP
 - Achievements
-- Progress tracking
+- Progress
+- Collections
 
-The long-term objective is to build the world's best platform for learning football history.
+---
+
+# Product Experience Philosophy
+
+The application should feel like a combination of:
+
+- A museum exhibit
+- A documentary
+- A premium educational platform
+
+Learning should prioritize:
+
+- curiosity
+- discovery
+- interaction
+
+instead of long uninterrupted reading.
+
+Users should feel motivated to continue to the next lesson.
+
+---
+
+# Non-Negotiable Product Principles
+
+- Mobile-first.
+- Engine separated from content.
+- Content separated from presentation.
+- Reusable systems over one-off implementations.
+- Build platforms, not pages.
+- Lessons are experiences, not articles.
+- Use desktop width intelligently.
+- Reading remains comfortable while media can expand.
+- Every screen should feel polished.
+- The application should have its own visual identity.
 
 ---
 
@@ -55,41 +101,36 @@ The long-term objective is to build the world's best platform for learning footb
 
 ## Workspace Root
 
+```text
 /Users/lcova/Documents/Projects/football-history-academy
+```
 
 ## Development Server
 
+```bash
 npm run dev
+```
 
 ## Browser
 
+```text
 http://localhost:3000
-
-## Package Manager
-
-npm
-
-## Framework
-
-Next.js
-
-## Language
-
-TypeScript
+```
 
 ---
 
 # Repository Structure
 
-High level
-
+```text
 docs/
 content/
 public/
 src/
+```
 
-Current important folders
+Important folders:
 
+```text
 src/
 
 app/
@@ -100,307 +141,267 @@ shared/
 styles/
 config/
 i18n/
+```
 
 ---
 
 # Current Architecture
 
-Football History Academy
-
+```text
 Learning Engine
-
-↓
-
+        │
 Content Discovery
-
-↓
-
+        │
 Content Library
-
-↓
-
+        │
 Design System
-
-↓
-
+        │
 Presentation
-
+        │
 Future
-
-↓
-
-User Progress
-
-↓
-
-XP
-
-↓
-
-Achievements
-
-↓
-
-Gamification
+├── Progress
+├── Achievements
+├── Personalization
+└── Analytics
+```
 
 ---
 
 # Learning Engine
 
-Responsibilities
+Current responsibilities
 
 - Competition discovery
 - Lesson discovery
-- Lesson rendering
 - MDX rendering
-- Localization
-- Navigation
+- YAML loading
+- Lesson navigation
+- Lesson media
+- Quiz loading
+- Lesson experience
 
 Future
 
-- Progress
-- XP
-- Achievements
 - Adaptive learning
 - Bookmarks
 - Search
+- Recommendations
 
 ---
 
 # Content Library
 
-Responsibilities
-
-- Competitions
-- Lessons
-- Media
-- Quiz
-- Timeline
-- Sources
-
 Current formats
 
-Competition metadata
+Competition
 
-YAML
+- YAML
 
 Lessons
 
-MDX
+- MDX
+
+Lesson Media
+
+- YAML
+
+Quiz
+
+- YAML
+
+Future
+
+- Timeline
+- Audio
+- Interactive maps
+- Galleries
 
 ---
 
 # Design System
 
-Current components
+Current reusable components include
 
 - Button
 - Card
-- LinkCard
 - Container
-- Section
 - Heading
+- LinkCard
+- Section
 - Text
 
-Current infrastructure
+The Design System is responsible for presentation.
 
-- Tokens
-- Theme
-- Central exports
-
-Current philosophy
-
-Presentation belongs inside the Design System.
-
-Pages should primarily assemble reusable components.
+Pages should primarily compose reusable components.
 
 ---
 
 # Current Features
 
-Working
+Implemented
 
 - Home page
+- Competition discovery
 - Competition page
 - Lesson page
-- Dynamic competition discovery
-- Dynamic lesson discovery
+- Lesson navigation
+- Lesson experience
+- Mission section
+- Reading section
+- Lesson media
+- Featured lesson image
+- Fact cards
+- Video support
+- Quiz system
+- Lesson completion
+- Responsive layouts
 - MDX rendering
+- YAML content loading
 - Localization helper
-- Previous / Next navigation
-- Responsive layout
-- Design System integration
 
-Not yet implemented
+Planned
 
-- Progress
-- XP
+- Progress persistence
 - Achievements
 - User profiles
-- Streaks
 - Search
 - Offline support
+- Audio
+- Interactive timelines
+- Interactive maps
+
+---
+
+# Current Product Status
+
+The technical architecture is now considered stable.
+
+The primary focus has shifted from infrastructure to user experience.
+
+Future development should primarily improve:
+
+- visual identity
+- immersion
+- interaction
+- navigation
+- polish
+
+rather than adding infrastructure.
 
 ---
 
 # Development Workflow
 
-## Workspace
+Always begin with
 
-Always begin development using:
-
+```bash
 cd "/Users/lcova/Documents/Projects/football-history-academy"
+```
 
-Never assume a repository path from another project.
+Always provide
 
----
+- Complete terminal commands
+- Browser URL
+- Test steps
+- Pass criteria
 
-## Terminal Instructions
+Prefer
 
-Always provide:
-
-- complete terminal commands
-- copy/paste command blocks
-- commands to open files before requesting their contents
-
----
-
-## Editing
-
-Prefer complete file replacements.
-
-Avoid nested partial edits.
-
-Inspect existing files before modifying them.
-
-Do not guess repository structure.
+- Complete file replacements
+- Larger implementation milestones
+- Testing after logical milestones
 
 ---
 
-## Testing
+# Communication Preferences
 
-Always provide:
+Development should be implementation-focused.
 
-Development command
+Assistant should:
 
-npm run dev
-
-Browser
-
-http://localhost:3000
-
-Explicit pass criteria.
-
----
-
-## Communication Preferences
-
-Always:
-
-- Give one implementation step at a time.
-- Ask at most one follow-up question at a time.
-- Include exact terminal commands.
-- Include commands to open files before requesting contents.
-- Include exact commands to test.
-- Include browser URL.
-- Include success criteria.
-- Prefer complete file replacements.
-- Test after logical milestones rather than every file.
-- Keep explanations concise during implementation.
+- Make reasonable implementation decisions.
+- Only interrupt for major product or architectural decisions.
+- Keep explanations short.
+- Work one implementation step at a time.
+- Build complete experiences instead of isolated components.
+- Continue implementation without repeatedly requesting confirmation.
 
 ---
 
 # Architectural Principles
 
-- Architecture before implementation
 - Mobile first
 - Low coupling
-- Reusable components
-- Engine independent from content
-- Language independent content
 - Modular growth
+- Reusable components
+- Content independent from engine
+- Engine independent from presentation
 - Scalability over shortcuts
-
----
-
-# Architectural Decisions
-
-Current Design System
-
-Reusable components
-
-Central theme
-
-Reusable layout primitives
-
-Content remains independent from UI.
-
-Learning Engine contains no football history.
-
----
-
-# Lessons Learned
-
-- Complete file replacements reduce editing errors.
-- Inspect files before modifying them.
-- Keep workspace information documented.
-- Avoid architectural refactors at the end of a sprint.
-- Test after logical milestones.
-- Build reusable infrastructure before feature-specific implementations.
 
 ---
 
 # Technical Debt
 
-Planned
+Future work
 
-- Progress Engine
-- XP persistence
 - Achievement system
+- Progress persistence
+- User accounts
 - Search
 - Accessibility review
 - Dark mode
-- Folder-per-component Design System architecture
 - Analytics
+
+No major architectural debt is currently blocking development.
 
 ---
 
-# Recommended Next Sprint
+# Sprint History
 
-Sprint 4
+## Sprint 1
 
-Objective
+- Project architecture
+- Content architecture
+- Repository structure
 
-Build the Progress Engine.
+## Sprint 2
 
-Includes
+- Design System
+- Dynamic content loading
+- Competition pages
 
+## Sprint 3
+
+- Learning engine
+- Lesson rendering
+- Navigation
+- Project documentation
+
+## Sprint 4
+
+- Lesson experience
+- Lesson media
+- Quiz integration
 - Lesson completion
-- Progress persistence
-- XP
-- Progress architecture
+- Competition improvements
+- Product direction refinement
+
+## Sprint 5
+
+Primary objective:
+
+Redesign the application experience.
 
 ---
 
-# Current TODO
+# Current Priority
 
-High Priority
+Highest priority
 
-- Progress Engine
-- XP
-- Lesson completion
-
-Medium Priority
-
-- Achievements
-- Search
-- Accessibility improvements
-
-Lower Priority
-
-- Dark mode
-- Folder-per-component Design System migration
-- Analytics
+- Competition experience redesign
+- Lesson experience polish
+- Responsive layout redesign
+- Premium visual identity
 
 ---
 
@@ -408,8 +409,8 @@ Lower Priority
 
 Every new sprint should begin by reading:
 
-1. docs/DEVELOPMENT_GUIDE.md
-2. docs/PROJECT_STATUS.md
-3. Latest sprint handoff
+1. `docs/PROJECT_STATUS.md`
+2. `docs/SPRINT_04_SUMMARY.md`
+3. `docs/SPRINT_05_PLAN.md`
 
 These documents are the source of truth.

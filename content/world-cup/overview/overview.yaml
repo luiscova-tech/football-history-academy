@@ -1,0 +1,82 @@
+hero:
+  eyebrow: "Competición"
+  title: "Copa Mundial de la FIFA"
+  subtitle: "La competición internacional más importante del fútbol."
+  description: >
+    Explora la historia de la Copa Mundial desde 1930 mediante lecciones,
+    cronologías, curiosidades y desafíos interactivos.
+  image: "/images/world-cup/hero.png"
+  imageAlt: "Trofeo de la Copa Mundial de la FIFA"
+  fact: >
+    La primera Copa Mundial de la FIFA se disputó en Uruguay en 1930.
+
+overview:
+  title: "¿Qué aprenderás?"
+  description: >
+    Descubrirás cómo nació el torneo, cómo ha evolucionado a través de las
+    décadas y por qué se convirtió en el evento deportivo más importante del
+    planeta.
+
+stats:
+  - label: "Primera edición"
+    value: "1930"
+
+  - label: "Edición actual"
+    value: "2026"
+
+  - label: "Formato"
+    value: "48 selecciones"
+
+studyTopics:
+  title: "Temas que exploraremos"
+  items:
+    - label: "Historia"
+      description: "Origen, evolución y contexto del torneo."
+
+    - label: "Ediciones"
+      description: "Cómo ha cambiado la competición a través del tiempo."
+
+    - label: "Equipos y jugadores"
+      description: "Protagonistas históricos y figuras destacadas."
+
+    - label: "Partidos memorables"
+      description: "Encuentros decisivos y momentos icónicos."
+
+    - label: "Récords"
+      description: "Marcas y estadísticas que definieron cada era."
+
+    - label: "Trivia"
+      description: "Preguntas y desafíos para poner a prueba lo aprendido."
+
+timeline:
+  title: "Viaje por la historia"
+  subtitle: >
+    Descubre algunos de los momentos más importantes en la evolución del torneo.
+  events:
+    - year: "1930"
+      title: "Primer Mundial en Uruguay"
+
+    - year: "1950"
+      title: "El Maracanazo"
+
+    - year: "1970"
+      title: "Brasil conquista su tercera Copa"
+
+    - year: "1998"
+      title: "El torneo se expande a 32 selecciones"
+
+    - year: "2026"
+      title: "Comienza la era de 48 selecciones"
+
+learningPath:
+  title: "Tu recorrido"
+  items:
+    - Introducción
+    - Historia
+    - Línea del tiempo
+    - Equipos históricos
+    - Jugadores históricos
+    - Partidos memorables
+    - Récords
+    - Trivia
+    - Evaluación final

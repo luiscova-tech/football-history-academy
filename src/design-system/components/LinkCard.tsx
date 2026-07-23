@@ -17,9 +17,18 @@ export function LinkCard({
   return (
     <Link
       href={href}
-      className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 rounded-xl"
+      className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
     >
-      <Card className={`transition hover:bg-gray-50 ${className}`.trim()}>
+      <Card
+        className={`
+          transition
+          duration-200
+          group-hover:-translate-y-0.5
+          group-hover:border-slate-300
+          group-hover:shadow-md
+          ${className}
+        `.trim()}
+      >
         {children}
       </Card>
     </Link>

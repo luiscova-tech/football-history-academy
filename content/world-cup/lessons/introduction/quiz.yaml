@@ -1,0 +1,26 @@
+title: "Desafío"
+
+questions:
+  - prompt: "¿En qué año comenzó la Copa Mundial?"
+    options:
+      - "1930"
+      - "1950"
+      - "1970"
+    answerIndex: 0
+    explanation: "El primer Mundial se jugó en 1930."
+
+  - prompt: "¿Dónde se disputó la primera edición?"
+    options:
+      - "Uruguay"
+      - "Brasil"
+      - "Italia"
+    answerIndex: 0
+    explanation: "Uruguay fue la sede del primer torneo."
+
+  - prompt: "¿Cuántas selecciones participaron en la primera Copa?"
+    options:
+      - "8"
+      - "13"
+      - "16"
+    answerIndex: 1
+    explanation: "La primera Copa Mundial reunió 13 selecciones."

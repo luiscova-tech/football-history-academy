@@ -9,9 +9,9 @@ interface HeadingProps {
 }
 
 const levelStyles: Record<HeadingLevel, string> = {
-  1: "text-4xl font-bold tracking-tight",
-  2: "text-3xl font-semibold tracking-tight",
-  3: "text-2xl font-semibold tracking-tight",
+  1: "text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl",
+  2: "text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl",
+  3: "text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl",
 };
 
 const HeadingTag: Record<HeadingLevel, "h1" | "h2" | "h3"> = {

@@ -1,20 +1,11 @@
 import { ReactNode } from "react";
 
-import {
-  Button,
-  Card,
-  Container,
-  Heading,
-  Section,
-  Text,
-} from "@/design-system";
+import { Button, Container, Section } from "@/design-system";
 
 import LessonNavigation from "./LessonNavigation";
 
 interface LessonLayoutProps {
   competitionId: string;
-  title: string;
-  description?: string;
   previousLessonId?: string;
   nextLessonId?: string;
   children: ReactNode;
@@ -22,8 +13,6 @@ interface LessonLayoutProps {
 
 export default function LessonLayout({
   competitionId,
-  title,
-  description,
   previousLessonId,
   nextLessonId,
   children,
@@ -39,17 +28,7 @@ export default function LessonLayout({
       </Button>
 
       <Section className="pt-8">
-        <header className="mb-10">
-          <Heading level={1}>{title}</Heading>
-
-          {description && <Text className="mt-4">{description}</Text>}
-        </header>
-
-        <Card>
-          <article className="prose prose-lg max-w-none">
-            {children}
-          </article>
-        </Card>
+        <div className="space-y-6">{children}</div>
       </Section>
 
       <div className="mt-12 border-t pt-8">

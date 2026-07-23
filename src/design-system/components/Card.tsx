@@ -12,13 +12,14 @@ export function Card({
   return (
     <div
       className={`
-        rounded-xl
+        rounded-2xl
         border
+        border-slate-200
         bg-white
-        shadow-sm
         p-6
+        shadow-sm
         ${className}
-      `}
+      `.trim()}
       {...props}
     >
       {children}

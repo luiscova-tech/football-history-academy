@@ -3,5 +3,7 @@ export * from "./Card";
 export * from "./Container";
 export * from "./Heading";
 export * from "./LinkCard";
+export * from "./ProgressBar";
+export * from "./ProgressCard";
 export * from "./Section";
 export * from "./Text";

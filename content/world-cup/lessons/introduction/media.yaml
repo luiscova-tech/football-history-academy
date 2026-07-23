@@ -1,0 +1,12 @@
+image:
+  src: "/images/world-cup/lessons/introduction.png"
+  alt: "Ilustración de la introducción a la Copa Mundial"
+  caption: "Una nueva era para el fútbol internacional comenzó en 1930."
+
+fact:
+  title: "Dato curioso"
+  text: "La primera Copa Mundial reunió solo 13 selecciones."
+
+video:
+  title: "Video destacado"
+  caption: "Aquí podrás insertar un clip oficial o un video histórico de introducción."
