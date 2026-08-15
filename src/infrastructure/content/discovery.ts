@@ -3,7 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import * as yaml from "js-yaml";
 
-import { localize } from "@/shared/i18n/localize";
+import { localize, LocalizedText } from "@/shared/i18n/localize";
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 
@@ -137,7 +137,7 @@ async function readOptionalYaml(filePath: string) {
 }
 
 function readText(value: unknown, fallback = ""): string {
-  const localized = localize(value);
+  const localized = localize(value as LocalizedText);
 
   if (typeof localized === "string") {
     return localized;

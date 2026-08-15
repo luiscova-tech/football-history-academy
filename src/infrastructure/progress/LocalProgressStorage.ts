@@ -8,7 +8,16 @@ type SerializedProgress = Partial<Omit<Progress, "completedAt">> & {
   completedAt?: string;
 };
 
-function isValidProgressItem(item: SerializedProgress): item is Progress {
+type ValidSerializedProgress = SerializedProgress & {
+  competitionId: string;
+  lessonId: string;
+  completed: boolean;
+  earnedXP: number;
+};
+
+function isValidProgressItem(
+  item: SerializedProgress
+): item is ValidSerializedProgress {
   return (
     typeof item.competitionId === "string" &&
     typeof item.lessonId === "string" &&

@@ -1,4 +1,4 @@
-import { Lesson, Progress } from "@/domains/learning/types";
+import { Progress } from "@/domains/learning/types";
 import {
   ProgressService,
   ProgressSummary,
@@ -9,10 +9,10 @@ import { ProgressStorage } from "./ProgressStorage";
 
 export interface CompleteLessonInput {
   competitionId: string;
-  lesson: Lesson;
+  lessonId: string;
   completedAt?: Date;
   score?: number;
-  earnedXP?: number;
+  earnedXP: number;
 }
 
 export class ProgressRepository {
