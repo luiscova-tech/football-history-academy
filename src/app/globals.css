@@ -31,6 +31,11 @@
   --color-success-bg: #eaf5ee;
   --color-danger: #c0392b;
   --color-danger-bg: #fbeceb;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.2);
+  --shadow-hero: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 * {
