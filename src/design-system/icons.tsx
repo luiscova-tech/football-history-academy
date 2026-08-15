@@ -138,3 +138,53 @@ export function ArticleIcon({ size = 18, className }: IconProps) {
     </svg>
   );
 }
+
+export function HomeIcon({ size = 21, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
+      <path
+        d="M3 11l9-7 9 7M5 10v9h5v-5h4v5h5v-9"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function ExploreIcon({ size = 21, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.9" />
+      <path d="M15 9l-5 2 -1 5 5-2z" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+export function BoltIcon({ size = 21, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
+      <path
+        d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function UserIcon({ size = 21, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
+      <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.9" />
+      <path
+        d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}

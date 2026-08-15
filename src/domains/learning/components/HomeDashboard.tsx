@@ -12,7 +12,9 @@ import {
 } from "@/design-system/icons";
 import { ProgressRepository } from "@/infrastructure/progress";
 
+import { BottomNav } from "./BottomNav";
 import { CompetitionBadge } from "./CompetitionBadge";
+import { PLACEHOLDER_STREAK_DAYS } from "../config/placeholders";
 
 export interface DashboardLesson {
   id: string;
@@ -31,9 +33,6 @@ interface HomeDashboardProps {
   userName: string;
   competitions: DashboardCompetition[];
 }
-
-// Streaks aren't tracked yet (out of scope for this sprint) — placeholder pending a real streak feature.
-const PLACEHOLDER_STREAK_DAYS = 12;
 
 export function HomeDashboard({ userName, competitions }: HomeDashboardProps) {
   const [completedByCompetition, setCompletedByCompetition] = useState<
@@ -87,7 +86,7 @@ export function HomeDashboard({ userName, competitions }: HomeDashboardProps) {
     : 0;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 pb-24">
       <div className="flex items-center justify-between">
         <div>
           <Text variant="caption">Hola,</Text>
@@ -207,6 +206,8 @@ export function HomeDashboard({ userName, competitions }: HomeDashboardProps) {
           </Link>
         </div>
       ) : null}
+
+      <BottomNav active="inicio" />
     </div>
   );
 }
