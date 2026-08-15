@@ -9,8 +9,8 @@ interface TextProps {
 }
 
 const variantStyles: Record<TextVariant, string> = {
-  body: "text-base leading-7 text-slate-700",
-  caption: "text-sm leading-6 text-slate-500",
+  body: "text-[14.5px] leading-7 text-ink",
+  caption: "text-[13px] leading-6 text-faint",
 };
 
 export function Text({

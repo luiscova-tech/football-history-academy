@@ -1,6 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 
-import { Card, Heading, Text } from "@/design-system";
+import { Heading, Text } from "@/design-system";
+import { ChevronLeftIcon } from "@/design-system/icons";
+
+import { CompetitionBadge } from "../CompetitionBadge";
 
 export interface CompetitionHeroStat {
   label: string;
@@ -8,6 +12,7 @@ export interface CompetitionHeroStat {
 }
 
 interface CompetitionHeroProps {
+  competitionId: string;
   eyebrow?: string;
   title: string;
   subtitle?: string;
@@ -19,7 +24,7 @@ interface CompetitionHeroProps {
 }
 
 export function CompetitionHero({
-  eyebrow = "Competición",
+  competitionId,
   title,
   subtitle,
   description,
@@ -29,74 +34,71 @@ export function CompetitionHero({
   fact,
 }: CompetitionHeroProps) {
   return (
-    <Card className="overflow-hidden p-0">
-      {imageSrc && (
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
-          <Image
-            src={imageSrc}
-            alt={imageAlt ?? title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
+    <div className="overflow-hidden rounded-[20px]">
+      <div className="relative bg-gradient-to-b from-pitch to-pitch-mid px-6 py-8 sm:px-10 sm:py-10">
+        {imageSrc && (
+          <>
+            <Image
+              src={imageSrc}
+              alt={imageAlt ?? title}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center opacity-25"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-pitch/70 to-pitch-mid/90" />
+          </>
+        )}
 
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent" />
+        <div className="relative space-y-5">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-[13px] text-cream/75 hover:text-cream"
+          >
+            <ChevronLeftIcon size={16} />
+            Competiciones
+          </Link>
+
+          <div className="flex items-center gap-4">
+            <CompetitionBadge competitionId={competitionId} size={56} />
+
+            <div>
+              <Heading level={1} className="!text-cream">
+                {title}
+              </Heading>
+              {subtitle && (
+                <Text className="mt-1 !text-[12.5px] text-cream/70">{subtitle}</Text>
+              )}
+            </div>
+          </div>
         </div>
-      )}
+      </div>
 
-      <div className="space-y-6 p-6 sm:p-8 lg:p-10">
-        <span className="inline-flex w-fit items-center rounded-full border border-teal-100 bg-teal-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-teal-700">
-          {eyebrow}
-        </span>
-
-        <div className="space-y-4">
-          <Heading level={1}>{title}</Heading>
-
-          {subtitle && <Text>{subtitle}</Text>}
-
-          {description && <Text>{description}</Text>}
-        </div>
-
-        <div className="flex flex-wrap gap-3">
-          <span className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700">
-            🏆 Desde 1930
-          </span>
-
-          <span className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700">
-            🌍 23 ediciones
-          </span>
-
-          <span className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700">
-            ⚽ 48 selecciones (2026)
-          </span>
-        </div>
+      <div className="space-y-5 bg-cream px-6 py-6 sm:px-10 sm:py-8">
+        {description && <Text className="max-w-prose text-muted">{description}</Text>}
 
         {stats.length > 0 && (
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="flex flex-wrap gap-2">
             {stats.map((stat) => (
-              <div
+              <span
                 key={stat.label}
-                className="rounded-2xl border border-slate-200 bg-slate-50 p-4"
+                className="rounded-full border border-[rgba(11,61,43,0.1)] bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-muted"
               >
-                <Text variant="caption">{stat.label}</Text>
-
-                <Text className="mt-1 text-2xl font-semibold text-slate-900">
-                  {stat.value}
-                </Text>
-              </div>
+                {stat.label}: {stat.value}
+              </span>
             ))}
           </div>
         )}
 
         {fact && (
-          <div className="rounded-2xl border border-teal-100 bg-teal-50/70 p-4">
-            <Text variant="caption">¿Sabías que...?</Text>
-
-            <Text className="mt-1">{fact}</Text>
+          <div className="rounded-2xl border border-[rgba(201,154,46,0.25)] bg-[#fbf3df] p-4">
+            <Text variant="caption" className="font-semibold text-[#8a6a1d]">
+              ¿Sabías que...?
+            </Text>
+            <Text className="mt-1 text-ink">{fact}</Text>
           </div>
         )}
       </div>
-    </Card>
+    </div>
   );
 }

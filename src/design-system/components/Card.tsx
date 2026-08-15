@@ -12,12 +12,11 @@ export function Card({
   return (
     <div
       className={`
-        rounded-2xl
+        rounded-[20px]
         border
-        border-slate-200
+        border-[rgba(11,61,43,0.08)]
         bg-white
         p-6
-        shadow-sm
         ${className}
       `.trim()}
       {...props}

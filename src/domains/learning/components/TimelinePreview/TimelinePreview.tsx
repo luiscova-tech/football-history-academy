@@ -7,7 +7,7 @@ interface TimelineEvent {
 
 interface TimelinePreviewProps {
   title: string;
-  subtitle: string;
+  subtitle?: string;
   events: TimelineEvent[];
 }
 
@@ -33,17 +33,17 @@ export function TimelinePreview({
             className="flex gap-4"
           >
             <div className="flex flex-col items-center">
-              <div className="h-3 w-3 rounded-full bg-teal-600" />
+              <div className="h-3 w-3 rounded-full bg-gold" />
 
               {index < events.length - 1 && (
-                <div className="mt-2 h-full w-px bg-slate-300" />
+                <div className="mt-2 h-full w-px bg-[rgba(11,61,43,0.15)]" />
               )}
             </div>
 
             <div className="pb-6">
               <Text
                 variant="caption"
-                className="font-semibold uppercase tracking-wide"
+                className="font-semibold uppercase tracking-wide text-faint"
               >
                 {event.year}
               </Text>

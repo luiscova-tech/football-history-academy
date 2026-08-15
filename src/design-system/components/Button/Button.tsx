@@ -18,7 +18,7 @@ interface BaseProps {
 
 interface ButtonProps
   extends BaseProps,
-    ButtonHTMLAttributes<HTMLButtonElement> {
+    Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "className"> {
   href?: never;
 }
 
@@ -45,7 +45,7 @@ export function Button(props: Props) {
     .filter(Boolean)
     .join(" ");
 
-  if ("href" in props) {
+  if (typeof props.href === "string") {
     return (
       <Link href={props.href} className={classes}>
         {children}

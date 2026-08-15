@@ -33,19 +33,19 @@ export function ProgressCard({
       <div className="grid grid-cols-3 gap-3">
         <div>
           <Text variant="caption">Lecciones</Text>
-          <Text className="mt-1">
+          <Text className="mt-1 font-oswald font-semibold text-ink">
             {completedLessons} / {totalLessons}
           </Text>
         </div>
 
         <div>
           <Text variant="caption">Completado</Text>
-          <Text className="mt-1">{percentage}%</Text>
+          <Text className="mt-1 font-oswald font-semibold text-ink">{percentage}%</Text>
         </div>
 
         <div>
           <Text variant="caption">XP</Text>
-          <Text className="mt-1">{totalXP}</Text>
+          <Text className="mt-1 font-oswald font-semibold text-ink">{totalXP}</Text>
         </div>
       </div>
 

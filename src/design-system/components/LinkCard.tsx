@@ -17,15 +17,15 @@ export function LinkCard({
   return (
     <Link
       href={href}
-      className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
+      className="group block rounded-[20px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
     >
       <Card
         className={`
           transition
           duration-200
           group-hover:-translate-y-0.5
-          group-hover:border-slate-300
-          group-hover:shadow-md
+          group-hover:border-[rgba(11,61,43,0.16)]
+          group-hover:shadow-[0_8px_20px_rgba(0,0,0,0.08)]
           ${className}
         `.trim()}
       >

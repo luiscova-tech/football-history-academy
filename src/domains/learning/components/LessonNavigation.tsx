@@ -27,7 +27,7 @@ export default function LessonNavigation({
       <div>
         {nextLessonId && (
           <Button
-            variant="secondary"
+            variant="primary"
             href={`/competition/${competitionId}/lesson/${nextLessonId}`}
           >
             Siguiente →
