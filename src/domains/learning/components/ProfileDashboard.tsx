@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { Heading, Text } from "@/design-system";
+import { SettingsIcon } from "@/design-system/icons";
 import { ProgressRepository } from "@/infrastructure/progress";
 import {
   ProgressService,
@@ -89,7 +91,15 @@ export function ProfileDashboard({ userName, competitions }: ProfileDashboardPro
 
   return (
     <div className="space-y-7 pb-24">
-      <div className="flex flex-col items-center rounded-[20px] bg-gradient-to-b from-pitch to-pitch-mid px-6 py-8">
+      <div className="relative flex flex-col items-center rounded-[20px] bg-gradient-to-b from-pitch to-pitch-mid px-6 py-8">
+        <Link
+          href="/settings"
+          aria-label="Ajustes"
+          className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-cream/75 transition-colors hover:bg-white/10 hover:text-cream"
+        >
+          <SettingsIcon size={19} />
+        </Link>
+
         <div className="mb-3 flex h-[74px] w-[74px] items-center justify-center rounded-full bg-gold">
           <span className="font-oswald text-2xl font-bold text-pitch">{initial}</span>
         </div>
